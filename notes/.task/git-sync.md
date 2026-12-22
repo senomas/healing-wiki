@@ -1,15 +1,15 @@
 ---
 title: Git Sync
 type: script
-created: 2026-12-22T20:31:25+07:00
+created: 2026-12-22T20:41:25+07:00
 ---
 
 ## Sync started
 
-2026-12-22 20:31:25
+2026-12-22 20:41:25
 
 ```text
-auto-sync: start 2026-12-22T20:31:25+07:00
+auto-sync: start 2026-12-22T20:41:25+07:00
 
 $ git config --local credential.helper store --file=/data/healing.cred
 -> ok
@@ -31,7 +31,7 @@ https://github.com/senomas/healing-wiki.git
 
 
 $ git rev-parse --verify HEAD
-20bf4ed83f20fa272fd84ed30f67030c7fe71dbd
+c1085b94561fe4a6d557194d337012e8eb787da3
 -> ok
 
 
@@ -41,26 +41,19 @@ origin
 
 
 $ git ls-remote --symref origin HEAD
-ref: refs/heads/master	HEAD
-128a3fb8d901365abd2553925639a7319d7327ec	HEAD
--> ok (master)
+fatal: unable to access 'https://github.com/senomas/healing-wiki.git/': Could not resolve host: github.com
+-> error: exit status 128
 
 
 $ git show-ref --verify refs/heads/master
 -> ok
 
-auto-sync: fetch master
-
-$ git fetch origin master
-From https://github.com/senomas/healing-wiki
- * branch                master     -> FETCH_HEAD
--> ok
-
+auto-sync: remote HEAD missing; skip fetch master
 
 $ git checkout master
 Already on 'master'
 M	notes/.task/git-sync.md
-Your branch is ahead of 'origin/master' by 441 commits.
+Your branch is ahead of 'origin/master' by 442 commits.
   (use "git push" to publish your local commits)
 -> ok
 
